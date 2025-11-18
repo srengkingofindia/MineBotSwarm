@@ -1,0 +1,35 @@
+{
+  "botSettings": {
+    "botCount": 5,
+    "botNamePrefix": "StressBot",
+    "spawnDelay": 1000,
+    "connectionTimeout": 30000,
+    "maxRetries": 3,
+    "retryDelay": 5000
+  },
+  "behaviorSettings": {
+    "defaultBehavior": "observer",
+    "availableBehaviors": ["observer", "social", "explorer"],
+    "chatInterval": 30000,
+    "moveInterval": 60000,
+    "randomMovement": false
+  },
+  "monitoringSettings": {
+    "updateInterval": 5000,
+    "showDetailedStats": true,
+    "logLevel": "info",
+    "saveLogsToFile": false
+  },
+  "stressTestSettings": {
+    "rampUpEnabled": false,
+    "rampUpInterval": 5000,
+    "burstMode": false,
+    "sustainedLoad": true
+  },
+  "notes": [
+    "botCount: Number of bots to spawn (recommended: start small, 5-10)",
+    "spawnDelay: Milliseconds between spawning each bot",
+    "defaultBehavior: observer (idle), social (chat), explorer (movement)",
+    "updateInterval: How often to refresh the monitoring dashboard"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "servers": [
+    {
+      "name": "My Test Server",
+      "host": "localhost",
+      "port": 25565,
+      "version": "1.20.1",
+      "enabled": true
+    }
+  ],
+  "notes": [
+    "Add your Minecraft server details here",
+    "You can add multiple servers for sequential testing",
+    "Set 'enabled' to false to skip a server during testing"
+  ]
+}
