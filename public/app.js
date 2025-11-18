@@ -216,13 +216,6 @@ socket.on('bots-update', (bots) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     loadConfig();
-    
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
-    script.onload = () => {
-        initChart();
-    };
-    document.head.appendChild(script);
-    
+    initChart();
     addLog('Dashboard initialized', 'success');
 });
