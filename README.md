@@ -14,13 +14,15 @@ Unauthorized use may violate Minecraft's Terms of Service and could be illegal.
 
 ## Features
 
+- 🌐 **Web Dashboard**: Beautiful real-time web interface with live charts and monitoring
 - 🤖 **Mass Bot Spawning**: Spawn multiple bots with configurable delays
-- 📊 **Real-time Monitoring**: Live dashboard showing connection stats and bot status
+- 📊 **Real-time Monitoring**: Live stats, performance charts, and bot status tracking
 - 🎯 **Multiple Behaviors**: Observer, social, and explorer bot modes
 - 🔄 **Auto-reconnect**: Retry logic for failed connections
 - 🛡️ **Error Handling**: Comprehensive error handling and graceful shutdown
 - ⚙️ **Easy Configuration**: JSON-based configuration files
 - 📝 **Detailed Logging**: Multiple log levels with colored console output
+- 🔌 **WebSocket Updates**: Real-time data streaming via Socket.IO
 
 ## Installation
 
@@ -62,13 +64,32 @@ npm install
 npm start
 ```
 
+The application will:
+1. Start a web server on port 5000
+2. Launch the web dashboard (accessible via browser)
+3. Begin connecting bots to your configured Minecraft server
+4. Display real-time statistics in both console and web interface
+
+### Web Dashboard
+
+Access the beautiful web interface at **http://localhost:5000** (or your Replit URL) to view:
+
+- 📈 **Live Performance Charts**: Track active bots, successful connections, and failures over time
+- 📊 **Real-time Statistics**: Success rate, uptime, and connection metrics
+- 🤖 **Active Bot List**: See all connected bots with health, hunger, and position data
+- ⚙️ **Configuration Panel**: View current server and bot settings
+- 📝 **Activity Log**: Monitor connection events and system messages
+
+The dashboard updates automatically every 2 seconds via WebSocket connection - no refresh needed!
+
 ### Quick Test (recommended for first run):
 Start with a small number of bots (5-10) to verify everything works:
 
 1. Edit `config/settings.json` and set `"botCount": 5`
 2. Run `npm start`
-3. Verify bots connect successfully
-4. Gradually increase bot count for stress testing
+3. Open the web dashboard in your browser
+4. Verify bots connect successfully
+5. Gradually increase bot count for stress testing
 
 ### Configuration Options
 
