@@ -1,4 +1,5 @@
-import { pathfinder, goals } from 'mineflayer-pathfinder';
+import pathfinderPlugin from 'mineflayer-pathfinder';
+const { goals } = pathfinderPlugin;
 import { getRandomInt, getRandomElement } from '../utils/Helpers.js';
 import logger from '../utils/Logger.js';
 

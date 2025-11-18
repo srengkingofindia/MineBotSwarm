@@ -1,5 +1,6 @@
 import mineflayer from 'mineflayer';
-import { pathfinder } from 'mineflayer-pathfinder';
+import pathfinderPlugin from 'mineflayer-pathfinder';
+const { pathfinder } = pathfinderPlugin;
 import logger from '../utils/Logger.js';
 import { BotBehaviors } from './BotBehaviors.js';
 
