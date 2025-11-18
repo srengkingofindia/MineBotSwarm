@@ -2,10 +2,12 @@ import fs from 'fs';
 import Table from 'cli-table3';
 import chalk from 'chalk';
 import { BotManager } from './bots/BotManager.js';
+import { WebServer } from './server/WebServer.js';
 import logger from './utils/Logger.js';
 import { formatUptime, calculateSuccessRate } from './utils/Helpers.js';
 
 let botManager = null;
+let webServer = null;
 let monitoringInterval = null;
 let isRunning = false;
 
@@ -132,6 +134,10 @@ async function shutdown() {
   console.log('\n');
   logger.section('Shutdown Signal Received');
   
+  if (webServer) {
+    await webServer.stop();
+  }
+  
   if (botManager) {
     await botManager.shutdown();
   }
@@ -161,12 +167,23 @@ async function main() {
     logger.success('Configuration loaded successfully\n');
     displayConfiguration(serverConfig, settings);
 
+    logger.info('Starting web dashboard on port 5000...');
+    botManager = new BotManager(serverConfig, settings);
+    webServer = new WebServer(botManager, 5000);
+    
+    try {
+      await webServer.start();
+      logger.success('Web dashboard is ready! Open your browser to view the interface.\n');
+    } catch (error) {
+      logger.error('Failed to start web server:', error.message);
+      logger.warn('Continuing with console-only mode...\n');
+    }
+
     logger.info('Important: Make sure your Minecraft server is running and accessible');
     logger.info('Press Ctrl+C at any time to gracefully shutdown all bots\n');
 
     await new Promise(resolve => setTimeout(resolve, 3000));
 
-    botManager = new BotManager(serverConfig, settings);
     isRunning = true;
 
     startMonitoring(settings.monitoringSettings.updateInterval);

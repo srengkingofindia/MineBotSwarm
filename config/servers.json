@@ -2,8 +2,8 @@
   "servers": [
     {
       "name": "My Test Server",
-      "host": "localhost",
-      "port": 25565,
+      "host": "cubesaba.aternos.me",
+      "port": 37418,
       "version": "1.20.1",
       "enabled": true
     }

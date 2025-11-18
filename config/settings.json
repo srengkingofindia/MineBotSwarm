@@ -1,6 +1,6 @@
 {
   "botSettings": {
-    "botCount": 5,
+    "botCount": 50000,
     "botNamePrefix": "StressBot",
     "spawnDelay": 1000,
     "connectionTimeout": 30000,

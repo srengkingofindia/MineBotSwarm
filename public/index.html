@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Stress Tester - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🎮 Minecraft Server Stress Tester</h1>
+                <div class="status-badge" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🤖</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="activeBots">0</div>
+                        <div class="stat-label">Active Bots</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="successfulBots">0</div>
+                        <div class="stat-label">Successful</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="failedBots">0</div>
+                        <div class="stat-label">Failed</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="successRate">0%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="uptime">0s</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalBots">0</div>
+                        <div class="stat-label">Total Attempts</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="info-card">
+                    <h2>⚙️ Configuration</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Server:</span>
+                            <span class="info-value" id="serverAddress">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Version:</span>
+                            <span class="info-value" id="serverVersion">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Bot Count:</span>
+                            <span class="info-value" id="botCount">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Behavior:</span>
+                            <span class="info-value" id="botBehavior">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Spawn Delay:</span>
+                            <span class="info-value" id="spawnDelay">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Max Retries:</span>
+                            <span class="info-value" id="maxRetries">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h2>📈 Performance Chart</h2>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bots-section">
+                <h2>🤖 Active Bots</h2>
+                <div class="bots-container" id="botsContainer">
+                    <div class="empty-state">
+                        <p>No active bots yet. Bots will appear here once connected.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="logs-section">
+                <h2>📝 Activity Log</h2>
+                <div class="logs-container" id="logsContainer">
+                    <div class="log-entry">System initialized. Waiting for bot connections...</div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Minecraft Server Stress Tester v1.0.0 | Dashboard last updated: <span id="lastUpdate">Never</span></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
