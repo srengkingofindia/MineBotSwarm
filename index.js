@@ -195,6 +195,7 @@ process.on('uncaughtException', (error) => {
 });
 process.on('unhandledRejection', (reason, promise) => {
   logger.error('Unhandled rejection at:', promise, 'reason:', reason);
+  shutdown();
 });
 
 main();

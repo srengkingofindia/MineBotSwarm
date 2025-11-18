@@ -46,11 +46,14 @@ export class BotManager {
     logger.success(`Spawn sequence completed. ${this.connectionStats.successful}/${botCount} bots connected successfully.`);
   }
 
-  async spawnSingleBot(botName, index, total) {
-    this.connectionStats.total++;
+  async spawnSingleBot(botName, index, total, retryAttempt = 0) {
+    if (retryAttempt === 0) {
+      this.connectionStats.total++;
+    }
 
     try {
-      logger.info(`[${index}/${total}] Spawning ${botName}...`);
+      const attemptText = retryAttempt > 0 ? ` (retry ${retryAttempt}/${this.settings.botSettings.maxRetries})` : '';
+      logger.info(`[${index}/${total}] Spawning ${botName}...${attemptText}`);
 
       const bot = BotFactory.createBot({
         host: this.serverConfig.host,
@@ -89,12 +92,18 @@ export class BotManager {
       this.setupBotMonitoring(bot, botName);
 
     } catch (error) {
-      this.connectionStats.failed++;
+      if (retryAttempt === 0) {
+        this.connectionStats.failed++;
+      }
+      
       logger.error(`Failed to spawn ${botName}:`, error.message);
       
-      const retries = this.settings.botSettings.maxRetries;
-      if (retries > 0) {
-        logger.info(`Will retry spawning ${botName} later...`);
+      if (retryAttempt < this.settings.botSettings.maxRetries && !this.isShuttingDown) {
+        logger.info(`Retrying ${botName} in ${this.settings.botSettings.retryDelay}ms...`);
+        await delay(this.settings.botSettings.retryDelay);
+        return this.spawnSingleBot(botName, index, total, retryAttempt + 1);
+      } else if (retryAttempt >= this.settings.botSettings.maxRetries) {
+        logger.warn(`${botName} failed after ${this.settings.botSettings.maxRetries} retries`);
       }
     }
   }
